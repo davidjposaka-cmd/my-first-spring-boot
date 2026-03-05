@@ -1,0 +1,19 @@
+name: Java CI with Maven
+
+on:
+  push:
+    branches: [ "main" ] # 只要你往 main 推送代码，机器人就干活
+
+jobs:
+  build:
+    runs-on: ubuntu-latest # 在云端开一台干净的电脑测试你的代码
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+      - name: Build with Maven
+        run: mvn -B package --file pom.xml # 这就是自动跑 Maven 的打包和测试
